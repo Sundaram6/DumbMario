@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Mario JS</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <div id="hud">
+      <div>SCORE<br><span id="hud-score">000000</span></div>
+      <div>COINS<br><span id="hud-coins">x00</span></div>
+      <div>LIVES<br><span id="hud-lives">3</span></div>
+    </div>
+    <canvas id="gameCanvas" width="800" height="480"></canvas>
+    
+    <!-- Title Screen -->
+    <div id="start-screen" class="overlay">
+      <h1>SUPER MARIO JS</h1>
+      <p>Arrow Keys / WASD to Move & Jump</p>
+      <button id="start-btn">START GAME</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="overlay hidden">
+      <h2>GAME OVER</h2>
+      <button id="retry-btn">TRY AGAIN</button>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victory-screen" class="overlay hidden">
+      <h2>COURSE CLEAR!</h2>
+      <button id="restart-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "dumb-mario",
+  "version": "1.0.0",
+  "description": "A playable 2D side-scrolling platformer game in the browser.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "author": "Sundaram",
+  "license": "MIT"
+}
