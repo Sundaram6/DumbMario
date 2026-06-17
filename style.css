@@ -1,7 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap');
+
 body {
   margin: 0;
   padding: 0;
-  background-color: #111;
+  background:
+    linear-gradient(135deg, rgba(89, 171, 255, 0.18), transparent 42%),
+    radial-gradient(circle at 50% 38%, #29374c 0%, #10131b 54%, #06070b 100%);
   color: #fff;
   font-family: 'Press Start 2P', monospace;
   display: flex;
@@ -13,27 +17,67 @@ body {
 
 #game-container {
   position: relative;
-  width: 800px;
-  height: 480px;
-  border: 4px solid #fff;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  width: min(800px, calc(100vw - 28px), calc((100vh - 28px) * 5 / 3));
+  aspect-ratio: 5 / 3;
+  border: 4px solid #1f2430;
+  border-radius: 8px;
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.72),
+    0 0 0 2px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  background: #071127;
+}
+
+#game-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at center, transparent 56%, rgba(0, 0, 0, 0.18) 100%);
+  background-size: 100% 3px, 100% 100%;
+  mix-blend-mode: soft-light;
 }
 
 #hud {
   position: absolute;
-  top: 15px;
-  left: 20px;
-  right: 20px;
+  top: 14px;
+  left: 18px;
+  right: 18px;
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  gap: 10px;
+  font-size: 12px;
   z-index: 10;
   pointer-events: none;
+  text-shadow: 2px 2px 0 #000;
+  color: #fff;
+}
+
+.hud-item {
+  text-align: center;
+  min-width: 86px;
+  padding: 8px 9px 7px;
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  border-radius: 6px;
+  background: rgba(11, 15, 29, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.hud-item span {
+  display: inline-block;
+  margin-top: 7px;
+  color: #ffe65b;
 }
 
 canvas {
   display: block;
-  background-color: #5c94fc; /* Mario Sky Blue */
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
 }
 
 .overlay {
@@ -42,56 +86,124 @@ canvas {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.8);
+  background:
+    linear-gradient(rgba(9, 13, 28, 0.72), rgba(9, 13, 28, 0.9)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 4px);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   z-index: 20;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s ease, visibility 0.4s;
 }
 
 .overlay.hidden {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 h1 {
-  font-size: 36px;
-  color: #ff5722;
-  text-shadow: 4px 4px #000;
+  max-width: 680px;
+  font-size: 40px;
+  color: #ffdf4e;
+  text-shadow:
+    0 0 18px rgba(255, 223, 78, 0.44),
+    4px 4px 0 #d53322,
+    8px 8px 0 #111522;
   margin-bottom: 20px;
+  text-align: center;
+  line-height: 1.4;
 }
 
 h2 {
-  font-size: 32px;
+  font-size: 36px;
   color: #ffd600;
-  text-shadow: 3px 3px #000;
+  text-shadow: 0 0 12px rgba(255, 214, 0, 0.58), 4px 4px 0 #000;
   margin-bottom: 20px;
+  text-align: center;
 }
 
 p {
-  font-size: 12px;
-  color: #aaa;
-  margin-bottom: 35px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #d9e4ff;
+  margin-bottom: 40px;
+  text-shadow: 1px 1px 2px #000;
+  letter-spacing: 0;
 }
 
 button {
   font-family: 'Press Start 2P', monospace;
-  font-size: 16px;
-  padding: 12px 24px;
-  border: 3px solid #fff;
-  background-color: #222;
+  font-size: 18px;
+  padding: 16px 32px;
+  border: 2px solid #3d2315;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffdf4e 0%, #ff8f2e 52%, #d84424 100%);
   color: #fff;
   cursor: pointer;
   outline: none;
-  transition: transform 0.1s, background-color 0.2s;
+  text-shadow: 2px 2px 0 #4c1d14;
+  box-shadow:
+    0 7px 0 #6f2a17,
+    0 12px 22px rgba(0, 0, 0, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.32);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 button:hover {
-  background-color: #ff5722;
-  transform: scale(1.05);
+  background: linear-gradient(180deg, #fff07d 0%, #ffad37 52%, #ed4e2c 100%);
+  border-color: #5a2a18;
+  box-shadow:
+    0 9px 0 #6f2a17,
+    0 16px 26px rgba(255, 136, 42, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.38);
+  transform: translateY(-2px);
+  color: #fff;
 }
 
 button:active {
-  transform: scale(0.95);
+  transform: translateY(5px);
+  box-shadow:
+    0 3px 0 #6f2a17,
+    0 8px 16px rgba(0, 0, 0, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.24);
+}
+
+@media (max-width: 720px) {
+  #hud {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    font-size: 8px;
+    gap: 5px;
+  }
+
+  .hud-item {
+    min-width: 0;
+    padding: 6px 5px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  p {
+    max-width: 82%;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: 13px;
+    padding: 14px 18px;
+  }
 }

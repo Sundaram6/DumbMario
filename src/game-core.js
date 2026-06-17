@@ -1,3 +1,5 @@
+import { SoundFX } from './audio.js';
+
 export class GameEngine {
   constructor() {
     this.gravity = 1000;
@@ -48,6 +50,7 @@ export class GameEngine {
     if (this.inputs.jump && this.player.isOnGround) {
       this.player.vy = this.jumpForce;
       this.player.isOnGround = false;
+      SoundFX.jump();
     }
 
     // Apply horizontal acceleration
@@ -105,11 +108,15 @@ export class GameEngine {
         coin.collected = true;
         this.coinCount += 1;
         this.score += 100;
+        SoundFX.coin();
       }
     }
 
     // Check flagpole contact
     if (this.flagpole && this.checkCollision(this.player, this.flagpole)) {
+      if (!this.gameWon) {
+        SoundFX.levelClear();
+      }
       this.gameWon = true;
       this.player.vx = 0;
       this.player.vy = 0;
@@ -118,6 +125,7 @@ export class GameEngine {
     // Check pit fall
     if (this.player.y > 600) {
       this.lives -= 1;
+      SoundFX.death();
       if (this.lives <= 0) {
         this.gameOver = true;
       } else {
@@ -147,6 +155,7 @@ export class GameEngine {
         if (isStomp) {
           enemy.isDead = true;
           this.player.vy = this.jumpForce * 0.6;
+          SoundFX.stomp();
         } else {
           if (this.player.isGrown) {
             this.player.isGrown = false;
@@ -154,6 +163,7 @@ export class GameEngine {
             this.player.x += (this.player.x < enemy.x) ? -40 : 40;
           } else {
             this.lives -= 1;
+            SoundFX.death();
             if (this.lives <= 0) {
               this.gameOver = true;
             } else {
